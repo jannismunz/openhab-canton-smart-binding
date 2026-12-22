@@ -1,0 +1,81 @@
+This content is produced and maintained by Jannis Munz. It is an independent
+community add-on for openHAB and not part of the openHAB project.
+
+== Source Code
+
+The source code of this program is available under the Eclipse Public License 2.0
+at https://github.com/jannismunz/openhab-canton-smart-binding
+(every release has a tag, for example v2.0.0-beta3).
+
+== Declared Project Licenses
+
+This program and the accompanying materials are made available under the terms
+of the Eclipse Public License 2.0 which is available at
+https://www.eclipse.org/legal/epl-2.0/.
+
+== Third-party Content
+
+Version 1.x of this binding was a Java port of ha-canton-smart-connect. Version 2
+re-implements the protocol and uses the projects below as references for the
+protocol tables (command IDs, frame layout, input codes, model menu IDs). No
+source files were copied verbatim. The license notices of these projects are
+included below as their licenses require.
+
+ha-canton by thecodingdad
+* License: MIT License
+* Project: https://github.com/thecodingdad/ha-canton
+* Revision used: 372fa25990b5f6707a8ae85a6115d0ffbeeb7aa5
+* Used for: tunnel command table, LUCI, LSSDP, tunnel sharing, model menu IDs
+
+  MIT License - Copyright (c) 2026 thecodingdad
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+ha-canton-smart-connect by Mark Schenkl
+* License: MIT License
+* Project: https://github.com/MSchenkl/ha-canton-smart-connect
+* Used for: frame layout and the input captures of version 1.x; version 1.x of this binding was a port of it
+
+  MIT License - Copyright (c) 2026 Mark Schenkl
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+uc-intg-canton-smart by thecodingdad (MPL-2.0) was read for comparison only.
+Nothing was taken from it.
+
+"Canton" is a trademark of Canton Elektronik GmbH + Co. KG. This project is not
+affiliated with or endorsed by Canton. Chromecast is a trademark of Google LLC,
+AirPlay of Apple Inc.; other names are trademarks of their respective owners and
+are only used to describe compatibility.

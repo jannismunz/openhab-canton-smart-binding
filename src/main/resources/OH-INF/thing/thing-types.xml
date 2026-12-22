@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<thing:thing-descriptions bindingId="cantonsmart"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:thing="https://openhab.org/schemas/thing-description/v1.0.0"
+	xsi:schemaLocation="https://openhab.org/schemas/thing-description/v1.0.0 https://openhab.org/schemas/thing-description-1.0.0.xsd">
+
+	<thing-type id="device">
+		<label>Canton Smart Device</label>
+		<description>Canton Smart Soundbar, Soundbox, Sounddeck, Connect or Amp, controlled locally via the tunnel (TCP 50006) and LUCI (TCP 7777) protocols.</description>
+		<category>Receiver</category>
+		<semantic-equipment-tag>AudioVisual</semantic-equipment-tag>
+		<channels>
+			<channel id="power" typeId="system.power">
+				<autoUpdatePolicy>veto</autoUpdatePolicy>
+			</channel>
+			<channel id="volume" typeId="system.volume">
+				<autoUpdatePolicy>veto</autoUpdatePolicy>
+			</channel>
+			<channel id="mute" typeId="system.mute">
+				<autoUpdatePolicy>veto</autoUpdatePolicy>
+			</channel>
+			<channel id="input" typeId="input"/>
+			<channel id="physicalSource" typeId="physicalSource"/>
+			<channel id="soundMode" typeId="soundMode"/>
+			<channel id="preset" typeId="preset"/>
+			<channel id="bass" typeId="eqLevel">
+				<label>Bass</label>
+			</channel>
+			<channel id="mid" typeId="eqLevel">
+				<label>Mid</label>
+			</channel>
+			<channel id="treble" typeId="eqLevel">
+				<label>Treble</label>
+			</channel>
+			<channel id="btPairing" typeId="btPairing"/>
+		</channels>
+
+		<properties>
+			<property name="vendor">Canton</property>
+		</properties>
+		<representation-property>usn</representation-property>
+
+		<config-description>
+			<parameter-group name="connection">
+				<label>Connection</label>
+			</parameter-group>
+			<parameter-group name="device">
+				<label>Device</label>
+			</parameter-group>
+			<parameter name="host" type="text" required="true" groupName="connection">
+				<context>network-address</context>
+				<label>Host</label>
+				<description>IP address or hostname of the device. Use a fixed DHCP lease.</description>
+			</parameter>
+			<parameter name="model" type="text" groupName="device">
+				<label>Model</label>
+				<description>Device model, e.g. "Smart Soundbox 3" or "Smart Soundbar 10 S2". Empty: detect via LSSDP. Model specific settings (standby mode, CEC, ...) are only offered when the model family is known. A setting the device does not answer is removed again; a setting is only changed after the device reported a valid current value.</description>
+				<options>
+					<option value="">Detect automatically</option>
+					<option value="Smart Soundbar 10">Smart Soundbar 10</option>
+					<option value="Smart Soundbar 9">Smart Soundbar 9</option>
+					<option value="Smart Sounddeck 100">Smart Sounddeck 100</option>
+					<option value="Smart Soundbox 3">Smart Soundbox 3</option>
+					<option value="Smart Connect 5.1">Smart Connect 5.1</option>
+					<option value="Smart Amp 5.1">Smart Amp 5.1</option>
+				</options>
+				<limitToOptions>false</limitToOptions>
+				<default></default>
+			</parameter>
+			<parameter name="connectionMode" type="text" groupName="connection">
+				<label>Connection Mode</label>
+				<description>The device accepts one control connection. AUTO holds it while no other controller (Canton app) needs it and switches to short sessions otherwise. SHARED always uses short sessions.</description>
+				<options>
+					<option value="AUTO">Automatic</option>
+					<option value="SHARED">Shared (short sessions only)</option>
+				</options>
+				<limitToOptions>true</limitToOptions>
+				<default>AUTO</default>
+			</parameter>
+			<parameter name="refreshInterval" type="integer" min="5" max="3600" unit="s" groupName="connection">
+				<label>Refresh Interval</label>
+				<description>Interval for reading the device state. Only GET requests are sent; in standby only the power state is read.</description>
+				<default>30</default>
+			</parameter>
+			<parameter name="settingsRefreshInterval" type="integer" min="30" max="86400" unit="s" groupName="connection">
+				<label>Settings Refresh Interval</label>
+				<description>Interval for reading device settings, input list and presets while the device is on. Changes pushed by the device are applied at once.</description>
+				<default>120</default>
+				<advanced>true</advanced>
+			</parameter>
+			<parameter name="port" type="integer" min="1" max="65535" groupName="connection">
+				<label>Tunnel Port</label>
+				<default>50006</default>
+				<advanced>true</advanced>
+			</parameter>
+			<parameter name="luciPort" type="integer" min="1" max="65535" groupName="connection">
+				<label>LUCI Port</label>
+				<default>7777</default>
+				<advanced>true</advanced>
+			</parameter>
+			<parameter name="powerOnTimeout" type="integer" min="2" max="120" unit="s" groupName="device">
+				<label>Power Timeout</label>
+				<description>Maximum time to wait until the device confirms power on or off. Queued commands run afterwards.</description>
+				<default>15</default>
+				<advanced>true</advanced>
+			</parameter>
+			<parameter name="maxVolume" type="integer" min="1" max="100" groupName="device">
+				<label>Volume Scale</label>
+				<description>Raw volume that corresponds to 100 % on hardware inputs (Canton Smart devices use 0-70). Not a volume limit (see channel volumeLimit).</description>
+				<default>70</default>
+				<advanced>true</advanced>
+			</parameter>
+		</config-description>
+	</thing-type>
+
+	<channel-type id="input">
+		<item-type>String</item-type>
+		<label>Input</label>
+		<description>Physical input, e.g. HDMI_TV, OPT_1, NET, BT. The options and their labels are read from the device. Commands also accept the input name set on the device (TV, PC, ...) and raw codes like 06:02.</description>
+		<tags>
+			<tag>Control</tag>
+			<tag>MediaControl</tag>
+		</tags>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+
+	<channel-type id="physicalSource">
+		<item-type>String</item-type>
+		<label>Physical Source</label>
+		<description>Physical connection of the active input, e.g. "HDMI TV".</description>
+		<state readOnly="true"/>
+	</channel-type>
+
+	<channel-type id="soundMode">
+		<item-type>String</item-type>
+		<label>Sound Mode</label>
+		<tags>
+			<tag>Control</tag>
+			<tag>MediaControl</tag>
+		</tags>
+		<state>
+			<options>
+				<option value="STEREO">Stereo</option>
+				<option value="MOVIE">Movie</option>
+				<option value="MUSIC">Music</option>
+				<option value="NIGHT">Night</option>
+				<option value="PARTY">Party</option>
+				<option value="DISCRETE">Discrete</option>
+				<option value="PURE">Pure</option>
+			</options>
+		</state>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+
+	<channel-type id="preset">
+		<item-type>Number</item-type>
+		<label>Preset</label>
+		<description>Recalls a preset stored on the device. The state is the active preset as reported by the device.</description>
+		<state min="1" max="10" step="1" pattern="%d"/>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+
+	<channel-type id="eqLevel">
+		<item-type>Number</item-type>
+		<label>EQ Level</label>
+		<tags>
+			<tag>Setpoint</tag>
+		</tags>
+		<state min="-10" max="10" step="1" pattern="%d dB"/>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+
+	<channel-type id="btPairing" advanced="true">
+		<item-type>Switch</item-type>
+		<label>Bluetooth Pairing</label>
+		<description>ON starts Bluetooth pairing mode once. Resets to OFF.</description>
+		<tags>
+			<tag>Switch</tag>
+		</tags>
+	</channel-type>
+
+	<!-- model specific OSD settings, added to the thing only if the model supports them -->
+
+	<channel-type id="standbyMode" advanced="true">
+		<item-type>String</item-type>
+		<label>Standby Mode</label>
+		<description>ECO very likely switches off the network in standby: the device can then no longer be switched on via openHAB. Use NETWORK.</description>
+		<state>
+			<options>
+				<option value="ECO">ECO</option>
+				<option value="NETWORK">Network</option>
+				<option value="SIGNAL">Signal (Auto)</option>
+				<option value="MANUAL">Manual</option>
+			</options>
+		</state>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+
+	<channel-type id="inputSelection" advanced="true">
+		<item-type>String</item-type>
+		<label>Input Selection</label>
+		<description>Manual or automatic detection of the active input.</description>
+		<state>
+			<options>
+				<option value="MANUAL">Manual</option>
+				<option value="AUTO">Auto</option>
+			</options>
+		</state>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+
+	<channel-type id="voiceClarity">
+		<item-type>Switch</item-type>
+		<label>Voice Clarity</label>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+
+	<channel-type id="drc">
+		<item-type>Switch</item-type>
+		<label>Dynamic Range Compression</label>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+
+	<channel-type id="cec" advanced="true">
+		<item-type>Switch</item-type>
+		<label>HDMI CEC</label>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+
+	<channel-type id="sleepTimer" advanced="true">
+		<item-type>String</item-type>
+		<label>Sleep Timer</label>
+		<state>
+			<options>
+				<option value="OFF">Off</option>
+				<option value="MIN_15">15 min</option>
+				<option value="MIN_30">30 min</option>
+				<option value="MIN_45">45 min</option>
+				<option value="MIN_60">60 min</option>
+			</options>
+		</state>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+
+	<channel-type id="volumeLimit" advanced="true">
+		<item-type>Number</item-type>
+		<label>Volume Limit</label>
+		<description>Maximum volume of the device (raw value 0-70, OSD setting "Max Volume").</description>
+		<state min="0" max="70" step="1" pattern="%d"/>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+
+	<channel-type id="touchPanel" advanced="true">
+		<item-type>Switch</item-type>
+		<label>Touch Panel</label>
+		<description>ON: touch controls on the device are enabled.</description>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+
+	<channel-type id="ledFlashing" advanced="true">
+		<item-type>Switch</item-type>
+		<label>LED Flashing</label>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+
+	<channel-type id="inputStreamDisplay" advanced="true">
+		<item-type>String</item-type>
+		<label>Input Stream Display</label>
+		<description>Display of the incoming stream format on the device.</description>
+		<state>
+			<options>
+				<option value="MANUAL">Manual</option>
+				<option value="AUTO">Auto</option>
+			</options>
+		</state>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+
+	<channel-type id="slaveSpeakerDisplay" advanced="true">
+		<item-type>Switch</item-type>
+		<label>Slave Speaker Display</label>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+
+	<channel-type id="rfPower" advanced="true">
+		<item-type>String</item-type>
+		<label>RF Power</label>
+		<description>Transmit power of the wireless surround connection.</description>
+		<state>
+			<options>
+				<option value="ECO">ECO</option>
+				<option value="MIDDLE">Middle</option>
+				<option value="MAX">Max</option>
+			</options>
+		</state>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+
+	<channel-type id="rfChannel" advanced="true">
+		<item-type>String</item-type>
+		<label>RF Channel</label>
+		<state>
+			<options>
+				<option value="AUTO">Auto</option>
+				<option value="2.4G1">2.4G1</option>
+				<option value="2.4G2">2.4G2</option>
+				<option value="2.4G3">2.4G3</option>
+				<option value="5.2G1">5.2G1</option>
+				<option value="5.2G2">5.2G2</option>
+				<option value="5.2G3">5.2G3</option>
+				<option value="5.8G1">5.8G1</option>
+				<option value="5.8G2">5.8G2</option>
+				<option value="5.8G3">5.8G3</option>
+			</options>
+		</state>
+		<autoUpdatePolicy>veto</autoUpdatePolicy>
+	</channel-type>
+</thing:thing-descriptions>

@@ -1,0 +1,24 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-SymbolicName: org.openhab.binding.cantonsmart
+Bundle-Name: Canton Smart Binding
+Bundle-Vendor: Jannis Munz (independent community add-on, not affiliated with Canton or the openHAB project)
+Bundle-Version: 2.0.0.beta3
+Bundle-License: EPL-2.0;link="https://www.eclipse.org/legal/epl-2.0/"
+Bundle-DocURL: https://github.com/jannismunz/openhab-canton-smart-binding
+Bundle-Description: Local control of Canton Smart devices (tunnel and LUCI protocols)
+Automatic-Module-Name: org.openhab.binding.cantonsmart
+Import-Package: org.openhab.core.common;version="[5.2,5.4)",
+ org.openhab.core.config.discovery;version="[5.2,5.4)",
+ org.openhab.core.library.types;version="[5.2,5.4)",
+ org.openhab.core.thing;version="[5.2,5.4)",
+ org.openhab.core.thing.binding;version="[5.2,5.4)",
+ org.openhab.core.thing.binding.builder;version="[5.2,5.4)",
+ org.openhab.core.thing.type;version="[5.2,5.4)",
+ org.openhab.core.types;version="[5.2,5.4)",
+ org.slf4j;version="[1.7,3)"
+Require-Capability: osgi.extender;filter:="(&(osgi.extender=osgi.component)(version>=1.4.0)(!(version>=2.0.0)))",
+ osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=21))"
+Service-Component: OSGI-INF/org.openhab.binding.cantonsmart.internal.CantonStateDescriptionProvider.xml,
+ OSGI-INF/org.openhab.binding.cantonsmart.internal.CantonHandlerFactory.xml,
+ OSGI-INF/org.openhab.binding.cantonsmart.internal.discovery.CantonDiscoveryService.xml

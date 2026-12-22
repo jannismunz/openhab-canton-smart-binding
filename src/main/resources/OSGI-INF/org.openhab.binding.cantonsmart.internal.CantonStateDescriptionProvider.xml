@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="org.openhab.binding.cantonsmart.internal.CantonStateDescriptionProvider">
+  <service>
+    <provide interface="org.openhab.core.thing.type.DynamicStateDescriptionProvider"/>
+    <provide interface="org.openhab.binding.cantonsmart.internal.CantonStateDescriptionProvider"/>
+  </service>
+  <implementation class="org.openhab.binding.cantonsmart.internal.CantonStateDescriptionProvider"/>
+</scr:component>
